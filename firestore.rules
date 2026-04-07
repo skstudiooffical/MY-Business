@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Config collection - Publicly readable/writable for setup and login
+    match /config/{document} {
+      allow read, write: if true;
+    }
+
+    // Business data collections - Publicly accessible as requested (no email login)
+    match /customers/{document} {
+      allow read, write: if true;
+    }
+    match /orders/{document} {
+      allow read, write: if true;
+    }
+    match /expenses/{document} {
+      allow read, write: if true;
+    }
+    match /workTypes/{document} {
+      allow read, write: if true;
+    }
+  }
+}

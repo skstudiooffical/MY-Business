@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Customer": {
+      "title": "Customer",
+      "description": "Information about a customer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Customer name" },
+        "phone": { "type": "string", "description": "Customer phone number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the customer was added" }
+      },
+      "required": ["name", "phone"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A furniture order",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "description": "ID of the customer" },
+        "workType": { "type": "string", "description": "Type of furniture (e.g., Bed, Almirah)" },
+        "totalAmount": { "type": "number", "description": "Total price of the order" },
+        "advance": { "type": "number", "description": "Advance payment received" },
+        "due": { "type": "number", "description": "Remaining balance" },
+        "date": { "type": "string", "format": "date-time", "description": "Order date" }
+      },
+      "required": ["customerId", "workType", "totalAmount", "advance", "due", "date"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "A business expense",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "description": "Type of expense" },
+        "amount": { "type": "number", "description": "Expense amount" },
+        "date": { "type": "string", "format": "date-time", "description": "Expense date" }
+      },
+      "required": ["type", "amount", "date"]
+    },
+    "WorkType": {
+      "title": "WorkType",
+      "description": "Types of furniture work",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the work type" }
+      },
+      "required": ["name"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Application configuration (e.g., password)",
+      "type": "object",
+      "properties": {
+        "password": { "type": "string", "description": "Hashed or plain password for login" },
+        "isInitialized": { "type": "boolean", "description": "Whether the app has been set up" }
+      }
+    }
+  },
+  "firestore": {
+    "customers": { "schema": "Customer", "description": "List of customers" },
+    "orders": { "schema": "Order", "description": "List of orders" },
+    "expenses": { "schema": "Expense", "description": "List of business expenses" },
+    "workTypes": { "schema": "WorkType", "description": "Available work types" },
+    "config": { "schema": "AppConfig", "description": "App-wide configuration" }
+  }
+}
